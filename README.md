@@ -25,10 +25,16 @@ Needs macOS 14.4+ on Apple Silicon.
 
 1. Install BlackHole: `brew install blackhole-2ch`. Restart if it doesn't show up as an audio device.
 2. Download `LoopbackMic.zip` from [Releases](https://github.com/paperschool/audio-loopback/releases), unzip it and move the app to Applications.
-3. Open it. macOS will block it, so go to System Settings > Privacy & Security and click **Open Anyway**.
-4. Allow microphone access when asked, then follow [Using it](#using-it).
+3. Allow the app to open. It isn't notarized by Apple, so macOS blocks it by default. Only do this if you trust the download. Either run:
 
-After updating, you may need to allow microphone access again.
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/LoopbackMic.app
+   ```
+
+   or try to open it, then go to System Settings > Privacy & Security and click **Open Anyway**.
+4. Open the app and allow microphone access when asked, then follow [Using it](#using-it).
+
+After updating, repeat step 3. You may also need to allow microphone access again.
 
 ## Build requirements
 

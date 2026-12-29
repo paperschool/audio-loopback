@@ -46,5 +46,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" LoopbackMic.zip --verify-tag --generate-notes \
-            --notes "Needs macOS 14.4+ on Apple Silicon and BlackHole 2ch. See [install steps](https://github.com/$GITHUB_REPOSITORY#download)."
+          cat > notes.md <<'EOF'
+          Needs macOS 14.4+ on Apple Silicon and BlackHole 2ch (`brew install blackhole-2ch`).
+
+          The app isn't notarized by Apple, so macOS blocks it by default. After moving it to Applications, run:
+
+          ```bash
+          xattr -dr com.apple.quarantine /Applications/LoopbackMic.app
+          ```
+
+          Or open it once, then click **Open Anyway** in System Settings > Privacy & Security.
+          EOF
+          gh release create "$GITHUB_REF_NAME" LoopbackMic.zip --verify-tag --generate-notes --notes-file notes.md
