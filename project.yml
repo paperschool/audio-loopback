@@ -31,6 +31,8 @@ targets:
       properties:
         CFBundleName: LoopbackMic
         CFBundleDisplayName: Loopback Mic
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSMinimumSystemVersion: "14.4"
         NSMicrophoneUsageDescription: "LoopbackMic captures audio from other apps and routes it to a virtual microphone."
         NSAudioCaptureUsageDescription: "LoopbackMic captures the audio output of apps you select."
