@@ -1,0 +1,41 @@
+name: LoopbackMic
+options:
+  bundleIdPrefix: com.loopbackmic
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "14.4"
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: true
+targets:
+  LoopbackMic:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.4"
+    sources:
+      - path: LoopbackMic
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.loopbackmic.app
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        INFOPLIST_KEY_LSUIElement: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: LoopbackMic/Info.plist
+      properties:
+        CFBundleName: LoopbackMic
+        CFBundleDisplayName: Loopback Mic
+        LSMinimumSystemVersion: "14.4"
+        NSMicrophoneUsageDescription: "LoopbackMic captures audio from other apps and routes it to a virtual microphone."
+        NSAudioCaptureUsageDescription: "LoopbackMic captures the audio output of apps you select."
+    entitlements:
+      path: LoopbackMic/LoopbackMic.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+        com.apple.security.device.audio-input: true
