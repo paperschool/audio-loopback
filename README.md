@@ -5,7 +5,7 @@ A native macOS app that turns the audio output of other apps into a microphone, 
 - **Audio tab:** pick running apps, set a gain for each, and mix them into one virtual mic that Zoom, Discord, OBS or a DAW can select.
 - **MIDI tab:** watch the live message stream from any MIDI source, filter it by type and channel, and route it to any destination.
 
-This is a personal-use tool. It is ad-hoc signed, not notarized, and there are no prebuilt downloads.
+This is a personal-use tool. It is ad-hoc signed and not notarized, so macOS asks you to approve it the first time.
 
 ## How it works
 
@@ -19,7 +19,18 @@ The MIDI side also publishes two virtual ports: `LoopbackMic MIDI Out` (other ap
 
 See [prd.md](prd.md) for the full design and tradeoffs.
 
-## Requirements
+## Download
+
+Needs macOS 14.4+ on Apple Silicon.
+
+1. Install BlackHole: `brew install blackhole-2ch`. Restart if it doesn't show up as an audio device.
+2. Download `LoopbackMic.zip` from [Releases](https://github.com/paperschool/audio-loopback/releases), unzip it and move the app to Applications.
+3. Open it. macOS will block it, so go to System Settings > Privacy & Security and click **Open Anyway**.
+4. Allow microphone access when asked, then follow [Using it](#using-it).
+
+After updating, you may need to allow microphone access again.
+
+## Build requirements
 
 | Tool | Notes |
 |---|---|
@@ -29,7 +40,7 @@ See [prd.md](prd.md) for the full design and tradeoffs.
 | XcodeGen | Generates the Xcode project from `project.yml`. |
 | BlackHole 2ch | Virtual audio driver. Installing it needs an admin password. |
 
-## Getting started
+## Build from source
 
 ```bash
 brew install xcodegen
@@ -44,6 +55,8 @@ open /Applications/LoopbackMic.app
 ```
 
 `build.sh` replaces any existing `/Applications/LoopbackMic.app` and restarts the Dock to refresh the icon. To install somewhere else, pass a folder: `./build.sh ~/Desktop`.
+
+## Using it
 
 1. Allow microphone access when asked. Without it, captured audio is silent.
 2. In the Audio tab, click an app under **Add Source**. A flashing dot means it is playing audio.
@@ -80,6 +93,17 @@ CONFIG=Debug ./build.sh .      # debug build, installed into the repo folder
 | `LoopbackMic/Views/` | SwiftUI interface |
 | `tools/makeicon.swift` | Draws the app icon |
 | `project.yml` | XcodeGen project spec |
+
+### Releasing
+
+Every push to `main` is built by GitHub Actions. To publish a release, push a version tag:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The tag sets the app's version number.
 
 ## Contributing
 

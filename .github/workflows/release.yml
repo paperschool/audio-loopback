@@ -1,0 +1,50 @@
+# Builds the app on every push to main. Pushing a v* tag also publishes a release.
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install XcodeGen
+        run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+
+      - name: Build
+        run: |
+          VERSION=0.0.0
+          if [ "$GITHUB_REF_TYPE" = tag ]; then VERSION="${GITHUB_REF_NAME#v}"; fi
+          ./generate.sh
+          # Without INJECT_BASE_ENTITLEMENTS=NO, Xcode ships a debuggable app.
+          xcodebuild -project LoopbackMic.xcodeproj -scheme LoopbackMic \
+            -configuration Release -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath .build \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO build
+          APP=.build/Build/Products/Release/LoopbackMic.app
+          codesign --verify --deep --strict "$APP"
+          test "$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")" = "$VERSION"
+          ditto -c -k --keepParent "$APP" LoopbackMic.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LoopbackMic
+          path: LoopbackMic.zip
+          if-no-files-found: error
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" LoopbackMic.zip --verify-tag --generate-notes \
+            --notes "Needs macOS 14.4+ on Apple Silicon and BlackHole 2ch. See [install steps](https://github.com/$GITHUB_REPOSITORY#download)."
