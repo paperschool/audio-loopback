@@ -11,3 +11,6 @@ DerivedData/
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Private build notes, kept locally
+discussion - *.md

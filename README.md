@@ -94,7 +94,7 @@ For bugs, include your macOS version, the app being captured and the app using t
 
 ## Author
 
-Created by [paperschool](https://github.com/paperschool). Built with Claude Code; [discussion - 001.md](<discussion - 001.md>) records the original build session.
+Created by [paperschool](https://github.com/paperschool). Built with Claude Code.
 
 ## License
 
