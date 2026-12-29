@@ -1,0 +1,14 @@
+#!/bin/bash
+# Enforces the commit rules in CONTRIBUTING.md.
+fail() { echo "Commit rejected: $1 (see CONTRIBUTING.md)" >&2; exit 1; }
+
+for who in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+    git var "$who" | grep -q '@users\.noreply\.github\.com>' || fail "$who must use a GitHub noreply email"
+done
+
+msg=$(grep -v '^#' "$1")
+grep -qiE '^co-authored-by:.*(claude|anthropic|openai|chatgpt|codex|copilot|cursor|gemini)|generated (with|by) .*(claude|chatgpt|codex|copilot|cursor|gemini)' <<< "$msg" \
+    && fail "remove AI attribution"
+
+subject=$(sed '/^[[:space:]]*$/d;q' <<< "$msg")
+[ "${#subject}" -le 72 ] || fail "subject is over 72 characters"

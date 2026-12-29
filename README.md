@@ -83,6 +83,8 @@ CONFIG=Debug ./build.sh .      # debug build, installed into the repo folder
 
 ## Contributing
 
+Read the commit rules in [CONTRIBUTING.md](CONTRIBUTING.md) and run its setup commands first.
+
 1. Branch from `main` and keep each change focused.
 2. Don't block the realtime audio and MIDI callbacks: no allocation, file access or UI work there. Pass data to the UI through snapshots, as the meters do.
 3. There are no automated tests. Check that `./build.sh .` succeeds, then try your change with real audio or MIDI.
@@ -96,4 +98,4 @@ Created by [paperschool](https://github.com/paperschool). Built with Claude Code
 
 ## License
 
-No license has been chosen yet, so default copyright applies.
+[MIT](LICENSE)
